@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Photo Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="app">
+    <!-- Top Toolbar -->
+    <header id="toolbar">
+      <button type="button" id="add-photo-btn">Add Photo</button>
+      <button type="button" id="delete-photo-btn">Delete Selected</button>
+      
+      <label for="view-mode-select">View:</label>
+      <select id="view-mode-select">
+        <option value="list">List</option>
+        <option value="small" selected>Small Thumbnails</option>
+        <option value="large">Large Thumbnails</option>
+      </select>
+    </header>
+
+    <!-- Main Content Area (Gallery + Preview Panel) -->
+    <main id="workspace">
+      <!-- Photo Gallery Container -->
+      <section id="gallery" class="view-small">
+      </section>
+
+      <!-- Right Preview & Metadata Side Panel -->
+      <aside id="preview-panel">
+        <div id="preview-image-container">
+          <img id="preview-image" src="https://via.placeholder.com/300" alt="Selected photo preview">
+        </div>
+
+        <div id="preview-metadata">
+          <div class="metadata-pair">
+            <span class="metadata-title">File Name:</span>
+            <span class="metadata-value" id="meta-name">mountain-sunrise.jpg</span>
+          </div>
+          <div class="metadata-pair">
+            <span class="metadata-title">Created Date:</span>
+            <span class="metadata-value" id="meta-date">2026-05-14</span>
+          </div>
+          <div class="metadata-pair">
+            <span class="metadata-title">Location:</span>
+            <span class="metadata-value" id="meta-location">Carpathian Mountains</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Full-Screen Add Photo Modal -->
+      <div id="modal-overlay" class="hidden"> 
+      <div id="modal-dialog">
+        <h2>Add New Photo</h2>
+
+        <div class="form-field">
+          <label for="input-file-name">File Name</label>
+          <input type="text" id="input-file-name" placeholder="e.g., sunset-beach.jpg">
+        </div>
+
+        <div class="form-field">
+          <label for="input-created-date">Created Date</label>
+          <input type="date" id="input-created-date">
+        </div>
+
+        <div class="form-field">
+          <label for="input-location">Location Taken</label>
+          <input type="text" id="input-location" placeholder="e.g., Constanța, Romania">
+        </div>
+
+        <div class="form-field">
+          <label for="input-file">Select Local File</label>
+          <input type="file" id="input-file" accept="image/*">
+        </div>
+
+        <div id="modal-actions">
+          <button type="button" id="confirm-add-btn">Confirm</button>
+          <button type="button" id="cancel-add-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="gallery.js"></script>
+</body>
+</html>
